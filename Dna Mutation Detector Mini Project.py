@@ -15,13 +15,22 @@ if filename != "":
     patient_dna = lines[1]
     mutations = 0
 
-for i in range(len(reference_dna)):
-    if reference_dna[i] != patient_dna[i]:
-        mutations = mutations + 1
+    with open("mutation_report.txt", "w") as report:
+        report.write(f"Report for file {filename}/n/n")
 
-        print(f"Mutation found at position {i + 1}: {reference_dna[i]} changed to {patient_dna[i]}" )
+        for i in range(len(reference_dna)):
+            if reference_dna[i] != patient_dna[i]:
+                mutations = mutations + 1
+                result_line = (f"Mutation found at position {i + 1}: {reference_dna[i]} changed to {patient_dna[i]}\n")
+                print(result_line) # # Prints to your screen
+                report.write(result_line + "\n") # 2. Saves to mutation_report.txt
+        print(f"Total number of mutations: {mutations}")
+        
+        report.write(f"\nTotal number of mutations: {mutations}\n")  # 3. Saves final count
+    
+        
 
-print(f" Total number of mutations: {mutations} ")
+
 
 if os.path.exists(filename):
   #os.remove(filename)
